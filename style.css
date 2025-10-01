@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    overflow: hidden; /* Esconde a barra de rolagem */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fce4ec; /* Um rosa claro para o fundo */
+}
+
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Estilos da Página 1 */
+#page1 {
+    background-color: #ffcdd2; /* Rosa mais vibrante para a primeira página */
+}
+
+#page1 h1 {
+    font-size: 4em;
+    color: #880e4f; /* Um tom de vinho para o texto */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    opacity: 0; /* Começa invisível para a animação */
+    animation: fadeInText 2s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#nextPageBtn {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    background-color: #e91e63; /* Rosa mais forte para o botão */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+#nextPageBtn:hover {
+    background-color: #c2185b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Estilos da Página 2 */
+#page2 {
+    background-color: #f8bbd0; /* Fundo suave para a página 2, sobreposto pela imagem */
+    flex-direction: column;
+    justify-content: center; /* **Centraliza os itens verticalmente novamente** */
+    align-items: center; /* Centraliza horizontalmente os itens */
+    position: relative; /* Para posicionar os corações e a imagem */
+    padding-top: 0; /* **Remove o padding-top adicionado anteriormente** */
+}
+
+#mainPhoto {
+    max-width: 80%; /* **Volta ao tamanho original da foto** */
+    max-height: 80%; /* **Volta ao tamanho original da foto** */
+    border-radius: 15px; /* **Volta à borda levemente arredondada** */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    z-index: 10; /* Garante que a foto fique acima dos corações */
+    object-fit: contain; /* Ajusta a imagem sem cortá-la */
+    display: block; /* Mantém o display block */
+    margin: 20px auto; /* Mantém a margem para centralização */
+    aspect-ratio: auto; /* **Remove a proporção fixa** */
+}
+
+/* Corações flutuantes */
+.heart {
+    position: absolute;
+    font-size: 2em; /* Tamanho base do coração */
+    color: #e91e63; /* Cor dos corações */
+    animation: floatHeart 10s ease-in-out infinite;
+    opacity: 0.7;
+    pointer-events: none; /* Permite clicar através dos corações */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    25% { transform: translateY(-20px) rotate(5deg); opacity: 0.8; }
+    50% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    75% { transform: translateY(-20px) rotate(-5deg); opacity: 0.8; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+}
+
+/* Grid de "I love you" */
+.love-you-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px; /* Espaço entre cada "I love you" */
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    overflow: hidden;
+    z-index: 5; /* Abaixo da foto principal */
+    font-size: 1.8em; /* **Mantém o tamanho da fonte dos "I love you" maior** */
+    color: rgba(255, 255, 255, 0.7); /* Cor suave para o texto */
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    top: 50%; /* Posiciona o centro do grid no centro da página */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza o grid */
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.05) 100%);
+    background-size: 20px 20px; /* Um padrão sutil no fundo */
+}
+
+.love-you-item {
+    white-space: nowrap; /* Impede quebras de linha dentro do "I love you" */
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 768px) {
+    #page1 h1 {
+        font-size: 2.5em;
+    }
+    #nextPageBtn {
+        font-size: 1.2em;
+        padding: 10px 20px;
+    }
+    .heart {
+        font-size: 1.5em;
+    }
+    #mainPhoto {
+        max-width: 80%; /* Ajuste para telas menores */
+        max-height: 80%;
+    }
+    .love-you-grid {
+        font-size: 1.3em; /* Ajuste para telas menores */
+        gap: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    #page1 h1 {
+        font-size: 1.8em;
+        text-align: center;
+        padding: 0 10px;
+    }
+    #nextPageBtn {
+        font-size: 1em;
+        padding: 8px 15px;
+    }
+    .heart {
+        font-size: 1em;
+    }
+    #mainPhoto {
+        max-width: 90%; /* Ajuste para telas menores */
+        max-height: 90%;
+    }
+    .love-you-grid {
+        font-size: 1em; /* Ajuste para telas menores ainda */
+        gap: 2px;
+    }
+}

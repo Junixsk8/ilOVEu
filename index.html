@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page1" class="page active">
+        <h1 class="fade-in">Eu queria te dizer que...</h1>
+        <button id="nextPageBtn">Abrir o coração</button>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="heart-container"></div>
+
+        <!-- Troquei o IMG pelo VIDEO -->
+        <video id="mainVideo" src="ray.mp4" autoplay loop muted playsinline></video>
+
+        <audio id="backgroundMusic" src="ILove.mp3" loop></audio>
+        <div class="love-you-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
